@@ -1,6 +1,6 @@
 # Zenith Stats
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/MRSL00/zenith-stats)
 
 A visually stunning, minimalist, and real-time analytics dashboard for web applications, built entirely on the Cloudflare edge network using Workers and Durable Objects.
 
@@ -93,7 +93,7 @@ This command will upload your static assets to Cloudflare Pages and your worker 
 
 Alternatively, you can deploy directly from your GitHub repository with a single click:
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/MRSL00/zenith-stats)
 
 ## 🏛️ Architecture Overview
 

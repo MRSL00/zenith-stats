@@ -27,7 +27,7 @@ export interface StatCardData {
   changeType: 'increase' | 'decrease';
 }
 export interface TimeSeriesDataPoint {
-  date: string; // "YYYY-MM-DD"
+  date: string;
   visitors: number;
 }
 export interface PageVisitData {
@@ -39,7 +39,7 @@ export interface AnalyticsOverview {
   totalVisitors: StatCardData;
   averageTime: StatCardData;
   bounceRate: StatCardData;
-  newVisitors: StatCardDatanew;
+  newVisitors: StatCardData;
 }
 export interface DashboardData {
   overview: AnalyticsOverview;

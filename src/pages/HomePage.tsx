@@ -6,7 +6,9 @@ import { DashboardHeader } from "@/components/DashboardHeader";
 import { StatCard } from "@/components/StatCard";
 import { VisitorsChart } from "@/components/VisitorsChart";
 import { TopPagesTable } from "@/components/TopPagesTable";
-import type { AnalyticsOverview, TimeSeriesDataPoint, PageVisitData } from "@shared/types";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { AnalyticsOverview, TimeSeriesDataPoint, PageVisitData, StatCardData } from "@shared/types";
+const emptyStat: StatCardData = { title: '', value: '', change: '', changeType: 'increase' };
 export function HomePage() {
   const [overviewData, setOverviewData] = useState<AnalyticsOverview | null>(null);
   const [visitorData, setVisitorData] = useState<TimeSeriesDataPoint[]>([]);
@@ -40,22 +42,22 @@ export function HomePage() {
           <DashboardHeader />
           <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <StatCard
-              data={overviewData?.totalVisitors!}
+              data={overviewData?.totalVisitors || emptyStat}
               icon={<Users className="h-5 w-5" />}
               isLoading={isLoading}
             />
             <StatCard
-              data={overviewData?.averageTime!}
+              data={overviewData?.averageTime || emptyStat}
               icon={<Clock className="h-5 w-5" />}
               isLoading={isLoading}
             />
             <StatCard
-              data={overviewData?.bounceRate!}
+              data={overviewData?.bounceRate || emptyStat}
               icon={<BarChart3 className="h-5 w-5" />}
               isLoading={isLoading}
             />
             <StatCard
-              data={overviewData?.newVisitors!}
+              data={overviewData?.newVisitors || emptyStat}
               icon={<UserPlus className="h-5 w-5" />}
               isLoading={isLoading}
             />
@@ -80,20 +82,4 @@ export function HomePage() {
       </footer>
     </div>
   );
-}
-// A simple card component to be used as a placeholder
-function Card({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`bg-card text-card-foreground border rounded-lg shadow-sm ${className}`}>{children}</div>;
-}
-function CardHeader({ children }: { children: React.ReactNode }) {
-  return <div className="p-6 pb-2">{children}</div>;
-}
-function CardTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-semibold tracking-tight text-lg">{children}</h3>;
-}
-function CardDescription({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm text-muted-foreground mt-1">{children}</p>;
-}
-function CardContent({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`p-6 pt-0 ${className}`}>{children}</div>;
 }
